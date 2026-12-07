@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Photo Express TIGOR_TIC - Bénin</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Arial,sans-serif;background:white;color:#222}
+  .flag{display:flex;height:8px}.flag div{height:100%}.g{flex:1.2;background:#008751}.y{flex:2;background:#FCD116}.r{flex:2;background:#E8112D}
+  .container{max-width:600px;margin:0 auto;padding:0 16px 20px;text-align:center}
+  .top-badge{display:inline-block;margin:22px 0 16px;background:#008751;color:white;padding:11px 24px;border-radius:30px;font-weight:bold;font-size:16px}
+  .big-title{background:linear-gradient(135deg,#008751,#00683E);border:3px solid #FCD116;border-radius:18px;padding:24px 14px;color:white}
+  .big-title small{color:#FCD116;font-weight:bold;letter-spacing:2px;font-size:12px}
+  .big-title h1{margin:6px 0 0;font-size:26px;line-height:1.35}.big-title h1 span{color:#FCD116}
+  .btn-main{background:#E8112D;color:white;border:3px solid #FCD116;padding:20px 12px;border-radius:16px;font-size:19px;font-weight:bold;width:100%;cursor:pointer;box-shadow:0 5px 0 #a00d20;margin-top:28px}
+  .phrase-simple{background:#EAF7F0;border:2px solid #008751;border-radius:14px;padding:14px;font-size:15px;line-height:1.6;margin-top:22px;font-weight:bold}
+  .info-bas{margin-top:14px;background:#FFF8E0;border:1px solid #FCD116;border-radius:14px;padding:16px;font-size:15px;line-height:1.6}.info-bas b{color:#008751}
+  .nums{margin-top:12px;background:#008751;color:white;border-radius:12px;padding:14px;font-size:15px;line-height:1.7}.nums a{color:#FCD116;font-weight:bold;text-decoration:none;font-size:18px}
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:10}.overlay.open{display:block}
+  .drawer{position:fixed;top:0;right:-100%;width:100%;max-width:520px;height:100%;background:#f4f6f8;z-index:20;transition:.35s;overflow-y:auto;padding-bottom:80px;text-align:left}.drawer.open{right:0}
+  .drawer-head{background:#008751;color:white;padding:20px;display:flex;justify-content:space-between;align-items:center}.drawer-head h3{margin:0}
+  .close{font-size:28px;background:none;border:none;color:white;cursor:pointer}
+  .box{background:white;margin:14px;border-radius:16px;padding:16px}
+  .grosse-rubrique{border:3px solid #008751;border-radius:18px;padding:28px 16px;text-align:center;cursor:pointer;margin:14px;background:white}.grosse-rubrique.bijoux{border-color:#E8112D}
+  .grosse-rubrique div{font-size:48px}.grosse-rubrique b{font-size:22px}.grosse-rubrique p{margin:6px 0 0;color:#666;font-size:14px}
+  input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #ccc;font-size:16px;margin:8px 0}
+  label{font-weight:bold;font-size:14px}
+  .btn-dark{background:#111;color:white;border:none;padding:14px;border-radius:12px;font-weight:bold;width:100%;cursor:pointer;font-size:16px}
+  .btn-green{background:#008751;color:white;border:none;padding:16px;border-radius:12px;font-weight:bold;width:100%;cursor:pointer;font-size:18px}
+  .btn-outline{background:white;border:2px solid #111;color:#111;padding:12px;border-radius:12px;font-weight:bold;width:100%;cursor:pointer}
+  .small{font-size:13px;color:#666;line-height:1.6;text-align:center}
+  .count-box{background:#FFF3E8;border:2px dashed #FF6B00;border-radius:12px;padding:12px;text-align:center;font-weight:bold;margin-top:10px;display:none}
+  .choix2{display:flex;gap:10px}.choix2 button{flex:1;padding:14px;border-radius:12px;border:2px solid #ddd;background:white;font-weight:bold;cursor:pointer}.choix2 button.active{border-color:#008751;background:#EAF7F0}
+  video{width:100%;border-radius:12px;background:#000;display:none}
+  canvas{display:none}
+  #sheetWrap{display:none;position:fixed;inset:0;background:white;z-index:50;overflow-y:auto;padding:12px}
+  .a4{width:190mm;max-width:100%;margin:10px auto;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:4mm}
+  .a4 img{width:100%;aspect-ratio:3.5/4.2;object-fit:contain;background:white;border:1px dashed #999}
+  .a4.identite img{object-fit:cover}
+  .print-bar{text-align:center;padding:10px}
+  .change-taille{background:#FFF8E0;border:2px solid #FCD116;border-radius:14px;padding:14px;max-width:420px;margin:10px auto;text-align:left}
+  @media print{body *{visibility:hidden}#sheetWrap, #sheetWrap *{visibility:visible}#sheetWrap{display:block!important;position:absolute;top:0;left:0;width:100%;padding:0}.print-bar{display:none}.a4{margin:0 auto;width:190mm;gap:3.5mm}}
+</style>
+</head>
+<body>
+
+<div id="pageAccueil">
+  <div class="flag"><div class="g"></div><div class="y"></div><div class="r"></div></div>
+  <div class="container">
+    <div class="top-badge">⭐ 100% BÉNIN TIGOR_TIC ⭐</div>
+    <div class="big-title"><small>✨ BIENVENUE SUR LA ✨</small><h1>PLATEFORME DE RÉALISATION<br>DE PHOTOS D'IDENTITÉS<br>ET DE PHOTOS BIJOUX<br><span>EN UN CLIC</span></h1></div>
+    <button class="btn-main" onclick="openDrawer()">👉 CLIQUE ICI POUR RÉALISER TES PHOTOS</button>
+    <div class="phrase-simple">✅ Aucune compétence en informatique n'est requise pour l'usage de cette plateforme.</div>
+    <div class="info-bas">Cette plateforme est à l'initiative de<br><b>Mr TOGLA Igor</b>,<br>Enseignant dans la Circonscription Scolaire de <b>Ségbana</b>.<div class="nums">📞 Pour renseignements :<br><a href="https://wa.me/229191945562">WhatsApp : 0191945562</a><br><a href="tel:+229198865006">Appel : 0198865006</a></div></div>
+  </div>
+  <div class="flag"><div class="g"></div><div class="y"></div><div class="r"></div></div>
+</div>
+
+<div class="overlay" id="overlay" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-head"><h3 id="titreDrawer">🎯 Que veux-tu réaliser ?</h3><button class="close" onclick="closeDrawer()">×</button></div>
+  <div id="etapeChoix">
+    <div class="grosse-rubrique bijoux" onclick="ouvrirRubrique('bijoux')"><div>📸</div><b>PHOTOS BIJOUX</b><p>Cliquer ici pour continuer →</p></div>
+    <div class="grosse-rubrique" onclick="ouvrirRubrique('identite')"><div>🪪</div><b>PHOTOS D'IDENTITÉS</b><p>Cliquer ici pour continuer →</p></div>
+    <div class="box" style="text-align:center"><button class="btn-outline" onclick="closeDrawer()">⬅ Retour à l'accueil</button></div>
+  </div>
+
+  <div id="etapeIdentite" style="display:none">
+    <div class="box">
+      <h3 style="margin:0">🪪 PHOTOS D'IDENTITÉS</h3>
+      <label>Choisis la taille que tu veux - du plus petit au plus grand :</label>
+      <select id="tailleIdentite" onchange="majTaillePerso()">
+        <option value="2x2">2 x 2 cm - Très petite</option>
+        <option value="2.5x3">2,5 x 3 cm - Petite</option>
+        <option value="3x3">3 x 3 cm</option>
+        <option value="3x3.5">3 x 3,5 cm</option>
+        <option value="3.5x4">3,5 x 4 cm</option>
+        <option value="3.5x4.2">3,5 x 4,2 cm</option>
+        <option value="3.5x4.5" selected>3,5 x 4,5 cm - Passeport</option>
+        <option value="4x4">4 x 4 cm</option>
+        <option value="4x5">4 x 5 cm</option>
+        <option value="4x6">4 x 6 cm</option>
+        <option value="5x5">5 x 5 cm</option>
+        <option value="5x7">5 x 7 cm - Grande</option>
+        <option value="perso">✏️ Moi-même, j'écris la taille</option>
+      </select>
+      <div id="persoIdentite" style="display:none"><div style="display:flex;gap:8px"><input id="largIdentite" type="number" step="0.1" placeholder="Largeur cm ex: 3,5"><input id="hautIdentite" type="number" step="0.1" placeholder="Hauteur cm ex: 4,2"></div></div>
+
+      <label>C'est pour combien de personnes ?</label>
+      <div class="choix2"><button type="button" id="btnUnePersonne" class="active" onclick="choisirModeIdentite('une')">👤 UNE SEULE PERSONNE</button><button type="button" id="btnPlusieurs" onclick="choisirModeIdentite('plusieurs')">👥 PLUSIEURS PERSONNES</button></div>
+
+      <div id="blocUnePersonne">
+        <label>Combien de fois tu veux répéter cette même photo ?</label>
+        <select id="nbIdentite"><option value="4">4 fois</option><option value="8" selected>8 fois</option><option value="12">12 fois</option><option value="16">16 fois</option><option value="20">20 fois</option><option value="30">30 fois</option></select>
+        <button class="btn-dark" onclick="ouvrirCamera()">📷 Prendre photo avec téléphone</button>
+        <video id="video" autoplay playsinline></video>
+        <button class="btn-dark" id="btnCapturer" style="display:none;background:#E8112D" onclick="capturer()">📸 Capturer</button>
+        <canvas id="canvas"></canvas>
+        <p style="text-align:center">— OU —</p>
+        <input type="file" id="fileIdentite" accept="image/*" onchange="chargerIdentite(event)">
+        <div class="count-box" id="countIdentite"></div>
+      </div>
+
+      <div id="blocPlusieurs" style="display:none">
+        <label>Importer les photos de chaque personne :</label>
+        <input type="file" id="fileIdentiteMulti" accept="image/*" multiple onchange="chargerIdentiteMulti(event)">
+        <div class="count-box" id="countIdentiteMulti"></div>
+      </div>
+
+      <button class="btn-green" onclick="genererIdentite()">✅ GÉNÉRER MES PHOTOS SÉLECTIONNÉES</button>
+    </div>
+    <div class="box"><button class="btn-outline" onclick="retourChoix()">⬅ Retour aux 2 rubriques</button><p class="small" style="margin-top:10px">WhatsApp : <b>0191945562</b> - Appel : <b>0198865006</b></p></div>
+  </div>
+
+  <!-- PHOTOS BIJOUX : ON NE TOUCHE PAS -->
+  <div id="etapeBijoux" style="display:none">
+    <div class="box">
+      <h3 style="margin:0">📸 PHOTOS BIJOUX</h3>
+      <label>Taille Bijoux :</label>
+      <select id="tailleBijoux"><option value="3.5x4.2" selected>3,5 x 4,2 cm</option><option value="3.5x4.5">3,5 x 4,5 cm</option><option value="3.5x4">3,5 x 4 cm</option><option value="4x4">4 x 4 cm</option><option value="4x5">4 x 5 cm</option><option value="5x5">5 x 5 cm</option></select>
+      <label>Importer (plusieurs - jusqu'à 30 maximum) :</label>
+      <input type="file" id="fileBijoux" accept="image/*" multiple onchange="chargerBijoux(event)">
+      <div class="count-box" id="countBijoux">Aucune photo sélectionnée</div>
+      <p class="small">Tu peux prendre 1, 5, 10, 20 ou 30 photos, comme tu veux. Pas forcément 30. Maximum 30.</p>
+      <button class="btn-green" onclick="genererBijoux()">✅ GÉNÉRER MES PHOTOS SÉLECTIONNÉES</button>
+    </div>
+    <div class="box"><button class="btn-outline" onclick="retourChoix()">⬅ Retour aux 2 rubriques</button><p class="small" style="margin-top:10px">WhatsApp : <b>0191945562</b> - Appel : <b>0198865006</b></p></div>
+  </div>
+</div>
+
+<div id="sheetWrap">
+  <div class="print-bar">
+    <h2 id="titreFeuille">GÉNÉRÉ MES PHOTOS SÉLECTIONNÉES</h2>
+    <p class="small" id="sousTitreFeuille"></p>
+    <div class="change-taille" id="blocChangeTaille">
+      <label>🔄 La taille est trop grande ? Choisis une plus petite ici, ça change tout de suite :</label>
+      <select id="tailleFeuille" onchange="changerTailleFeuille()">
+        <option value="2x2">2 x 2 cm - Très petite</option>
+        <option value="2.5x3">2,5 x 3 cm - Petite</option>
+        <option value="3x3">3 x 3 cm</option>
+        <option value="3x3.5">3 x 3,5 cm</option>
+        <option value="3.5x4">3,5 x 4 cm</option>
+        <option value="3.5x4.2">3,5 x 4,2 cm</option>
+        <option value="3.5x4.5">3,5 x 4,5 cm - Passeport</option>
+        <option value="4x4">4 x 4 cm</option>
+        <option value="4x5">4 x 5 cm</option>
+        <option value="4x6">4 x 6 cm</option>
+        <option value="5x5">5 x 5 cm</option>
+        <option value="5x7">5 x 7 cm - Grande</option>
+      </select>
+      <p class="small">Tu n'as pas besoin de recommencer. Tu changes, et tes photos changent de taille tout de suite, toujours exactement comme ta photo modèle.</p>
+    </div>
+    <button class="btn-green" id="btnImprimerHaut" style="max-width:340px" onclick="window.print()">🖨️ IMPRIMER MES PHOTOS D'IDENTITÉS</button><br><br>
+    <button class="btn-outline" style="max-width:340px" onclick="fermerFeuille()">↩ Retour à l'accueil</button>
+  </div>
+  <div class="a4" id="feuilleA4"></div>
+  <div class="print-bar"><button class="btn-green" id="btnImprimerBas" style="max-width:340px" onclick="window.print()">🖨️ IMPRIMER MES PHOTOS D'IDENTITÉS</button></div>
+</div>
+
+<script>
+let photosBijoux=[];let photoIdentite=null;let photosIdentiteMulti=[];let modeIdentite='une';let stream=null;let photosFinales=[];let origineIdentite=[];let typeActuel='identite';let nbRepIdentite=8;
+function openDrawer(){document.getElementById('drawer').classList.add('open');document.getElementById('overlay').classList.add('open');retourChoix()}
+function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('overlay').classList.remove('open');stopCamera()}
+function ouvrirRubrique(type){
+  document.getElementById('etapeChoix').style.display='none';
+  document.getElementById('etapeIdentite').style.display= type==='identite'?'block':'none';
+  document.getElementById('etapeBijoux').style.display= type==='bijoux'?'block':'none';
+  document.getElementById('titreDrawer').innerText= type==='identite'?'🪪 PHOTOS D\'IDENTITÉS':'📸 PHOTOS BIJOUX';
+}
+function retourChoix(){document.getElementById('etapeChoix').style.display='block';document.getElementById('etapeIdentite').style.display='none';document.getElementById('etapeBijoux').style.display='none';document.getElementById('titreDrawer').innerText='🎯 Que veux-tu réaliser ?';}
+function majTaillePerso(){let sel=document.getElementById('tailleIdentite');document.getElementById('persoIdentite').style.display= sel.value==='perso'?'block':'none';}
+function getTailleIdentite(){
+  let sel=document.getElementById('tailleIdentite');
+  if(sel.value==='perso'){
+    let l=document.getElementById('largIdentite').value;
+    let h=document.getElementById('hautIdentite').value;
+    if(!l||!h){alert('Écris la largeur et la hauteur en cm');return null}
+    return l+'x'+h;
+  }
+  return sel.value;
+}
+function choisirModeIdentite(m){modeIdentite=m;document.getElementById('btnUnePersonne').classList.toggle('active',m==='une');document.getElementById('btnPlusieurs').classList.toggle('active',m==='plusieurs');document.getElementById('blocUnePersonne').style.display=m==='une'?'block':'none';document.getElementById('blocPlusieurs').style.display=m==='plusieurs'?'block':'none';}
+async function ouvrirCamera(){try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'}});let v=document.getElementById('video');v.srcObject=stream;v.style.display='block';document.getElementById('btnCapturer').style.display='block'}catch(e){alert('Camera non dispo, utilise Importer.')}}
+function stopCamera(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
+function capturer(){let v=document.getElementById('video'),c=document.getElementById('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);photoIdentite=c.toDataURL('image/jpeg',0.92);let b=document.getElementById('countIdentite');b.style.display='block';b.innerText='✅ 1 photo capturée';stopCamera();document.getElementById('video').style.display='none';document.getElementById('btnCapturer').style.display='none'}
+function chargerIdentite(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=ev=>{photoIdentite=ev.target.result;let b=document.getElementById('countIdentite');b.style.display='block';b.innerText='✅ 1 photo sélectionnée'};r.readAsDataURL(f);e.target.value='';}
+function chargerIdentiteMulti(e){
+  let files=[...e.target.files].slice(0,30);photosIdentiteMulti=[];
+  let count=0;
+  files.forEach(f=>{let r=new FileReader();r.onload=ev=>{photosIdentiteMulti.push(ev.target.result);count++;let b=document.getElementById('countIdentiteMulti');b.style.display='block';b.innerText='✅ '+count+' photo(s) sélectionnée(s)'};r.readAsDataURL(f)});
+  e.target.value='';
+}
+function chargerBijoux(e){
+  let files=[...e.target.files].slice(0,30);photosBijoux=[];
+  let count=0;
+  files.forEach(f=>{let r=new FileReader();r.onload=ev=>{photosBijoux.push(ev.target.result);count++;let b=document.getElementById('countBijoux');b.style.display='block';b.innerText='✅ '+count+' photo(s) sélectionnée(s)'};r.readAsDataURL(f)});
+  e.target.value='';
+}
+async function couperCommeModele(src, ratio){
+  let img=new Image();
+  await new Promise(res=>{img.onload=res;img.src=src;});
+  let w=img.width, h=img.height;
+  let visage=null;
+  try{
+    if(window.FaceDetector){
+      let det=new FaceDetector({fastMode:true});
+      let faces=await det.detect(img);
+      if(faces && faces.length>0) visage=faces[0].boundingBox;
+    }
+  }catch(e){}
+  let x0,y0,cw,ch;
+  if(visage){
+    let fw=visage.width, fh=visage.height;
+    let cx=visage.x + fw/2;
+    ch=fh * 2.05;
+    cw=ch * ratio;
+    x0=cx - cw/2;
+    y0=visage.y - fh*0.32;
+    if(y0<0) y0=0;
+    if(x0<0) x0=0;
+    if(x0+cw>w) x0=w-cw;
+    if(y0+ch>h){ y0=h-ch; if(y0<0) y0=0; }
+    if(x0<0) x0=0;
+  }else{
+    cw=Math.round(w * 0.58);
+    ch=Math.round(cw / ratio);
+    x0=Math.round((w - cw)/2);
+    y0=Math.round(h * 0.04);
+    if(y0+ch>h) y0=h-ch;
+    if(y0<0) y0=0;
+  }
+  let c=document.createElement('canvas');c.width=Math.round(cw);c.height=Math.round(ch);
+  c.getContext('2d').drawImage(img, x0, y0, cw, ch, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg',0.95);
+}
+async function genererIdentite(){
+  let taille=getTailleIdentite();if(!taille) return;
+  let parts=taille.split('x');let ratio=parseFloat(parts[0])/parseFloat(parts[1]);
+  typeActuel='identite';
+  if(modeIdentite==='une'){
+    if(!photoIdentite){alert('Prends ou importe d\'abord une photo.');return}
+    nbRepIdentite=parseInt(document.getElementById('nbIdentite').value);
+    origineIdentite=[photoIdentite];
+    let cropped=await couperCommeModele(photoIdentite, ratio);
+    photosFinales=Array(nbRepIdentite).fill(cropped);
+    document.getElementById('tailleFeuille').value=taille;
+    afficherFeuille(taille,'Photo d\'Identité - '+taille+' cm - 1 personne x '+nbRepIdentite+' fois','🖨️ IMPRIMER MES PHOTOS D\'IDENTITÉS',taille,'identite');
+  }else{
+    if(photosIdentiteMulti.length===0){alert('Importe d\'abord les photos des personnes.');return}
+    origineIdentite=[...photosIdentiteMulti];
+    let coupees=[];
+    for(let i=0;i<photosIdentiteMulti.length;i++){let c=await couperCommeModele(photosIdentiteMulti[i], ratio);coupees.push(c);}
+    photosFinales=coupees;
+    document.getElementById('tailleFeuille').value=taille;
+    afficherFeuille(taille,'Photo d\'Identité - '+taille+' cm - '+coupees.length+' personnes - 1 photo par personne','🖨️ IMPRIMER MES PHOTOS D\'IDENTITÉS',taille,'identite');
+  }
+}
+async function changerTailleFeuille(){
+  let taille=document.getElementById('tailleFeuille').value;
+  let parts=taille.split('x');let ratio=parseFloat(parts[0])/parseFloat(parts[1]);
+  if(typeActuel==='identite'){
+    let coupees=[];
+    for(let i=0;i<origineIdentite.length;i++){let c=await couperCommeModele(origineIdentite[i], ratio);coupees.push(c);}
+    if(modeIdentite==='une'){photosFinales=Array(nbRepIdentite).fill(coupees[0]);}
+    else{photosFinales=coupees;}
+    afficherFeuille(taille,'Photo d\'Identité - '+taille+' cm','🖨️ IMPRIMER MES PHOTOS D\'IDENTITÉS',taille,'identite');
+  }else{
+    afficherFeuille(taille,'Photo Bijoux - '+taille+' cm','🖨️ IMPRIMER MES PHOTOS BIJOUX',taille,'bijoux');
+  }
+}
+function genererBijoux(){
+  if(photosBijoux.length===0){alert('Importe d\'abord tes photos.');return}
+  let taille=document.getElementById('tailleBijoux').value;
+  typeActuel='bijoux';
+  photosFinales=[...photosBijoux];
+  document.getElementById('tailleFeuille').value=taille;
+  afficherFeuille(taille,'Photo Bijoux - '+taille+' cm - '+photosFinales.length+' photo(s)','🖨️ IMPRIMER MES PHOTOS BIJOUX',taille,'bijoux');
+}
+function afficherFeuille(taille,sousTitre,texteBouton,ratio,type){
+  let feuille=document.getElementById('feuilleA4');feuille.innerHTML='';
+  feuille.className='a4 '+type;
+  document.getElementById('titreFeuille').innerText='GÉNÉRÉ MES PHOTOS SÉLECTIONNÉES';
+  document.getElementById('sousTitreFeuille').innerText=sousTitre;
+  document.getElementById('btnImprimerHaut').innerText=texteBouton;
+  document.getElementById('btnImprimerBas').innerText=texteBouton;
+  let parts=ratio.split('x');
+  photosFinales.forEach(src=>{let img=document.createElement('img');img.src=src;img.style.aspectRatio=parts[0]+'/'+parts[1];feuille.appendChild(img)});
+  document.getElementById('pageAccueil').style.display='none';
+  document.getElementById('drawer').classList.remove('open');
+  document.getElementById('overlay').classList.remove('open');
+  let s=document.getElementById('sheetWrap');s.style.display='block';s.scrollTop=0;window.scrollTo(0,0);
+}
+function fermerFeuille(){document.getElementById('sheetWrap').style.display='none';document.getElementById('pageAccueil').style.display='block';window.scrollTo(0,0);}
+</script>
+</body>
+</html>
